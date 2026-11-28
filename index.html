@@ -2,8 +2,6 @@
 <html lang="en">
   <head>
    <meta charset="UTF-8">
-<script type="module" src="https://js.arcgis.com/5.1/core.js"></script>
-   <link rel="stylesheet" href="https://js.arcgis.com/5.1/esri/themes/light/main.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pacific Flyway Bird Migration</title>
   <meta name="description" content="A capstone project mapping spring bird migration using eBird abundance, BirdFlow routes, and weather radar.">
@@ -78,6 +76,8 @@
     .map-placeholder code { background: var(--surface); padding: 2px 6px; border-radius: 4px; }
 
     /* Live link card */
+    .migration-map { display: block; width: 100%; height: 1000px; border: 0; margin-top: 20px; }
+    @media (max-width: 880px) { .migration-map { height: 1500px; } }
     .live-link {
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
       margin-top: 18px; padding: 18px 20px;
@@ -377,11 +377,31 @@
 
  <section id="map">
     <div class="wrap">
-      <h2>Interactive migration map</h2>
-      <p class="section-intro">Where the birds go each spring. Pick a species, then drag the week slider or press play to watch 200 simulated birds per species move north. Arrows show each species' main corridor.</p>
-  
-      <!-- Interactive BirdFlow map: built by flyway-map.js (settings at the top of that file), data in flyway-routes.json -->
-      <div id="flyway-map-app"></div>
+      <h2>Spring migration through the Pacific Flyway</h2>
+      <p class="section-intro">Most songbirds migrate at night, out of sight. Each moving line is one <strong>simulated</strong> bird, generated from a BirdFlow model of its species. Circles over Southern California are weather radars: they grow with the number of birds the radar detected aloft that night. Press play, or drag the slider to pick a night.</p>
+
+      <!-- Migration map by Emerson Ceccarelli: migration-map.html is the page his notebook 07 generates.
+           To update the map, re-upload that file; don't edit it by hand. -->
+      <iframe id="migration-map" class="migration-map" src="migration-map.html"
+              title="Animated map of simulated spring migration routes for six western bird species, with nightly radar counts in Southern California"
+              loading="lazy"></iframe>
+      <script>
+        // Fit the map frame to its content, and hide the map page's own title and intro (this section shows them).
+        (function () {
+          var f = document.getElementById("migration-map");
+          f.addEventListener("load", function () {
+            try {
+              var d = f.contentDocument;
+              var css = d.createElement("style");
+              css.textContent = ".wrap > h1, .wrap > .lede { display: none; } .wrap { padding: 0 !important; }";
+              d.head.appendChild(css);
+              var fit = function () { f.style.height = d.documentElement.scrollHeight + "px"; };
+              fit();
+              if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body);
+            } catch (e) { /* different origin (e.g. opened from disk): keep the default height */ }
+          });
+        })();
+      </script>
 
       <div class="live-link">
         <div>
@@ -462,6 +482,5 @@
     </div>
   </footer>
 
-  <script type="module" src="flyway-map.js"></script>
 </body>
 </html>
