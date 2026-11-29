@@ -106,6 +106,12 @@
     figcaption { padding: 12px 16px; font-size: 0.9rem; color: var(--muted); }
 
     /* Intro video */
+        /* Center the hero text over the video */
+    header.hero .eyebrow,
+    header.hero h1,
+    header.hero .lede,
+    header.hero .video-prompt { text-align: center; }
+    header.hero .lede { max-width: 820px; margin-left: auto; margin-right: auto; }
     .video-prompt { margin: 28px 0 10px; font-weight: 600; color: var(--ink); }
     .intro-video { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
     .intro-video video { display: block; width: 100%; aspect-ratio: 1470 / 854; background: #000; }
