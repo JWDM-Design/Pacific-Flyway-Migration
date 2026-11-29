@@ -105,6 +105,19 @@
     figure img { width: 100%; display: block; background: var(--accent-soft); min-height: 180px; object-fit: cover; }
     figcaption { padding: 12px 16px; font-size: 0.9rem; color: var(--muted); }
 
+    /* Intro video */
+    .video-prompt { margin: 28px 0 10px; font-weight: 600; color: var(--ink); }
+    .intro-video { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+    .intro-video video { display: block; width: 100%; aspect-ratio: 1470 / 854; background: #000; }
+    .video-buttons { position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; z-index: 2; }
+    .video-buttons button {
+      font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px; border: 0;
+      background: rgba(255,255,255,0.92); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .video-buttons button:hover { background: #fff; }
+    .video-buttons button.sound-on { background: var(--accent); color: #fff; }
+
     ul.sources { padding-left: 20px; color: var(--muted); }
     footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); }
   </style>
@@ -133,6 +146,39 @@
         This project combines eBird abundance estimates, BirdFlow movement models, and NEXRAD weather radar
         to map when and where migratory birds move along the Pacific Flyway each spring, and how a changing climate is shifting those patterns.
       </p>
+
+      <!-- Capstone intro video: video/capstone-intro.mp4 (loops, starts muted; browsers block autoplay with sound) -->
+      <p class="video-prompt">Watch the Capstone introduction video here:</p>
+      <div class="intro-video">
+        <video id="intro-video" src="video/capstone-intro.mp4" poster="video/capstone-intro-poster.jpg"
+               autoplay muted loop playsinline controls preload="auto"
+               aria-label="Capstone introduction video"></video>
+        <div class="video-buttons">
+          <button type="button" id="intro-sound">🔇 Turn volume on</button>
+          <button type="button" id="intro-restart">↺ Start over</button>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var v = document.getElementById("intro-video");
+          var sound = document.getElementById("intro-sound");
+          function show() {
+            var on = !v.muted && v.volume > 0;
+            sound.textContent = on ? "🔊 Volume on" : "🔇 Turn volume on";
+            sound.classList.toggle("sound-on", on);
+          }
+          sound.addEventListener("click", function () {
+            v.muted = !v.muted;
+            if (!v.muted && v.volume === 0) v.volume = 1;
+            if (v.paused) v.play();
+            show();
+          });
+          document.getElementById("intro-restart").addEventListener("click", function () {
+            v.currentTime = 0; v.play();
+          });
+          v.addEventListener("volumechange", show);
+        })();
+      </script>
     </div>
   </header>
 
