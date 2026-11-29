@@ -183,6 +183,17 @@
             v.currentTime = 0; v.play();
           });
           v.addEventListener("volumechange", show);
+          // Pause when the visitor leaves (scrolls away or switches tabs).
+          // It stays paused when they come back; they press play to restart.
+          function leave() { if (!v.paused) v.pause(); }
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) leave();
+          });
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+              if (!entries[0].isIntersecting) leave();
+            }, { threshold: 0.25 }).observe(v);
+          }
         })();
       </script>
     </div>
