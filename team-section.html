@@ -1,0 +1,97 @@
+<!-- =====================================================================
+     THE TEAM: three edits to index.html
+
+     EDIT 1 (nav): in the <nav> list, add this line ABOVE  <li><a href="#map">Map</a></li>
+
+        <li><a href="#team">The Team</a></li>
+
+     EDIT 2 (section): paste everything between the START and END markers
+     below just ABOVE the line  <footer>  (after the Data & tools section).
+
+     EDIT 3 (footer): replace the line
+        Your Name · San Diego State University · Capstone 2026
+     with
+        Emerson Ceccarelli, Swasthika Rajendran &amp; Dawnyel Isaacson · San Diego State University · Capstone 2026
+     (you can also delete the "EDIT: your name, school, year" comment above it)
+
+     Photos: upload the "team" folder (3 .jpg files) to the repo, so the
+     files live at team/emerson-ceccarelli.jpg etc.
+     ===================================================================== -->
+
+
+<!-- ======================== START TEAM SECTION ======================== -->
+<section id="team">
+  <style>
+    #team .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+    @media (max-width: 900px) { #team .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { #team .team-grid { grid-template-columns: 1fr; } }
+    #team .member {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px 22px 22px; display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    #team .member img {
+      width: 150px; height: 150px; border-radius: 50%; object-fit: cover; display: block;
+      border: 4px solid var(--accent-soft); margin-bottom: 16px; background: var(--accent-soft);
+    }
+    #team .member h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.35rem; margin: 0 0 12px; }
+    #team .member .bio { color: var(--muted); font-size: 0.93rem; line-height: 1.6; text-align: left; flex: 1; }
+    #team .member .bio p { margin: 0 0 10px; }
+    #team .member .contact {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); width: 100%;
+    }
+    #team .member .contact a {
+      font-size: 0.85rem; font-weight: 500; text-decoration: none; color: var(--accent);
+      background: var(--accent-soft); padding: 5px 12px; border-radius: 999px;
+    }
+    #team .member .contact a:hover { background: var(--accent); color: #fff; }
+  </style>
+
+  <div class="wrap">
+    <h2>The Team</h2>
+    <p class="section-intro">This capstone was built by three graduate students in the Big Data Analytics program at San Diego State University.</p>
+
+    <div class="team-grid">
+
+      <article class="member">
+        <img src="team/emerson-ceccarelli.jpg" alt="Portrait of Emerson Ceccarelli" loading="lazy">
+        <h3>Emerson Ceccarelli</h3>
+        <div class="bio">
+          <p>Emerson Ceccarelli is a data analyst with five years of experience in the drinking water and environmental sector, and a graduate student in Big Data Analytics at San Diego State University. At work, he builds data pipelines for environmental monitoring, including validation at intake, secure handling of sensitive records, and maps that are safe to make public.</p>
+          <p>This capstone puts those skills to work on bird migration along the Pacific Flyway. It combines eBird and BirdFlow population models with NEXRAD weather radar to estimate where, when and how many birds are moving. The whole project is built in R and documented so others can reproduce it, with an animated map as its centerpiece.</p>
+        </div>
+        <div class="contact">
+          <a href="https://www.linkedin.com/in/emerson-ceccarelli" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:ececcarelli0799@sdsu.edu">Email</a>
+        </div>
+      </article>
+
+      <article class="member">
+        <img src="team/swasthika-rajendran.jpg" alt="Portrait of Swasthika Rajendran" loading="lazy">
+        <h3>Swasthika Rajendran</h3>
+        <div class="bio">
+          <p>Swasthika Rajendran holds a Bachelor's degree in Mathematics from Madras University, India. She is currently pursuing her Master of Science in Big Data Analytics at San Diego State University. She brings over 10 years of data analytics experience, with a background in Python, SQL, Power BI, and building data pipelines and dashboards.</p>
+        </div>
+        <div class="contact">
+          <a href="https://www.linkedin.com/in/swasthika-rajendran/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:srajendran0368@sdsu.edu">Email</a>
+        </div>
+      </article>
+
+      <article class="member">
+        <img src="team/dawnyel-isaacson.jpg" alt="Portrait of Dawnyel Isaacson" loading="lazy">
+        <h3>Dawnyel Isaacson</h3>
+        <div class="bio">
+          <p>Dawnyel Isaacson is a graduate student in the Big Data Analytics program at San Diego State University and brings 27 years of experience in the nuclear industry. She began her career as a utility worker and advanced through progressively responsible roles in supply chain operations, contracts, project management, procedures, and maintenance. She now works in maintenance training. This operational background gives her a practical view of how data can improve decision-making in complex, highly regulated environments.</p>
+          <p>Dawnyel holds associate degrees in Behavioral Science and Business Management from Allan Hancock College and a Bachelor of Science in Operations and Supply Chain Management from California State University, East Bay. Outside of work and school, she cherishes time with her husband, Jesse, their five children, and two grandchildren.</p>
+        </div>
+        <div class="contact">
+          <a href="https://www.linkedin.com/in/dawnyel-isaacson-8a8ba9430/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:Dawnyelisaacson@gmail.com">Email</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<!-- ========================= END TEAM SECTION ========================= -->
