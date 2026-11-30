@@ -593,30 +593,91 @@
     </div>
   </section>
 
+  <!-- ===================== FINDINGS ===================== -->
   <section id="findings">
+    <style>
+      #findings .answer {
+        margin: 18px 0 8px; padding: 22px 24px; border-radius: var(--radius);
+        background: var(--accent-soft); border-left: 5px solid var(--accent);
+      }
+      #findings .answer .label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+      #findings .answer p { margin: 6px 0 0; }
+      #findings .answer .big { font-family: "Fraunces", serif; font-size: 1.45rem; line-height: 1.3; color: var(--ink); }
+      #findings .answer .small { color: var(--muted); font-size: 0.95rem; max-width: 820px; }
+      #findings .f-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+      @media (max-width: 900px) { #findings .f-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 520px) { #findings .f-stats { grid-template-columns: 1fr; } }
+      #findings .f-stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+      #findings .f-stat .num { font-family: "Fraunces", serif; font-weight: 700; font-size: clamp(1.7rem, 2.4vw, 2.1rem); line-height: 1.1; color: var(--accent); margin-bottom: 6px; }
+      #findings .f-stat p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+      #findings h3.f-head { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.35rem; margin: 40px 0 6px; }
+      #findings .f-text { color: var(--muted); max-width: 820px; margin: 0 0 14px; }
+      #findings figure.f-fig { margin: 0; }
+      #findings figure.f-fig img { min-height: 0; object-fit: contain; background: #fff; }
+      #findings figure.f-fig a { display: block; }
+      #findings ol.order { margin: 0 0 14px; padding-left: 22px; color: var(--muted); max-width: 820px; }
+      #findings ol.order li { margin-bottom: 4px; }
+      #findings .limits-list { margin: 0; padding-left: 20px; color: var(--muted); max-width: 820px; }
+      #findings .limits-list li { margin-bottom: 6px; }
+      #findings .next-link { margin-top: 28px; }
+    </style>
+
     <div class="wrap">
-      <h2>Findings</h2>
-      <p class="section-intro">
-        <!-- EDIT: summarize your key results here -->
-        Key results and figures from the analysis.
-      </p>
-      <div class="grid">
-        <!-- EDIT: put image files in a "figures" folder and update src + captions -->
-        <figure>
-          <img src="figures/figure1.png" alt="Weekly population share by species">
-          <figcaption>Weekly population share by species.</figcaption>
-        </figure>
-        <figure>
-          <img src="figures/figure2.png" alt="Modeled BirdFlow routes">
-          <figcaption>Modeled BirdFlow routes for selected species.</figcaption>
-        </figure>
-        <figure>
-          <img src="figures/figure3.png" alt="Nightly radar migration intensity">
-          <figcaption>Nightly migration intensity from radar, spring season.</figcaption>
-        </figure>
+      <div class="eyebrow">Findings</div>
+      <h2>The busiest nights match the eBird weeks</h2>
+
+      <div class="answer">
+        <div class="label">Our main question</div>
+        <p class="small">Do the busiest radar nights match the weeks eBird says the birds are around?</p>
+        <p class="big">Yes. The busiest radar nights, May 2&ndash;9, came when eBird showed most of our arriving species in the study states.</p>
+        <p class="small">In the week of May 3, eBird placed about 77% of Lazuli Buntings, 68% of Cassin's Vireos, 49% of Western Tanagers and 48% of Virginia's Warblers in our seven states. Radar can't tell species apart, so this is a match in timing, not proof that these birds made up the radar counts.</p>
       </div>
+
+      <div class="f-stats">
+        <div class="f-stat"><div class="num">70,431</div><p>birds per km crossed the San Diego radar on May 6, the busiest night of the season.</p></div>
+        <div class="f-stat"><div class="num">30 nights</div><p>above 10,000 birds per km at San Diego (19 at the Santa Ana Mountains, 22 at Los Angeles).</p></div>
+        <div class="f-stat"><div class="num">71%</div><p>of the night-to-night variation is explained by the time of season plus the weather.</p></div>
+        <div class="f-stat"><div class="num">59%</div><p>of migrants over San Diego flew below 1,000 m, the height of tall, lit buildings.</p></div>
+      </div>
+
+      <h3 class="f-head">When the birds fly over Southern California</h3>
+      <p class="f-text">At all three radars, migration was low through March, built through April and peaked from late April into early May. By June it was close to zero. The middle of the season's traffic fell on April 24&ndash;28.</p>
+      <figure class="f-fig">
+        <a href="figures/radar-nightly-migration.png" target="_blank" rel="noopener"><img src="figures/radar-nightly-migration.png" alt="Bar charts of nightly bird migration at the San Diego, Santa Ana Mountains and Los Angeles radars, March 1 to June 15, 2026, peaking in late April to early May" loading="lazy"></a>
+        <figcaption>Nightly migration at three Southern California radars, March 1 to June 15, 2026. Measured radar data for all birds, not only our six species. Source: NOAA NEXRAD, processed with bioRad and vol2bird. Click to enlarge.</figcaption>
+      </figure>
+
+      <h3 class="f-head">Each species arrives on its own schedule</h3>
+      <p class="f-text">Our six species don't move together. Their arrival weeks spread from late March to late May:</p>
+      <ol class="order">
+        <li><strong>Rufous Hummingbird</strong> comes first, peaking the week of March 29 (67% of its population in our states).</li>
+        <li><strong>Cassin's Vireo</strong> peaks the week of April 26 (82%).</li>
+        <li><strong>Lazuli Bunting</strong> peaks the week of May 10 (81%).</li>
+        <li><strong>Western Tanager</strong> and <strong>Virginia's Warbler</strong> peak the week of May 24 (60% and 52%).</li>
+        <li><strong>Golden-crowned Sparrow</strong> does the opposite: it winters here and leaves, dropping below 50% by April 26.</li>
+      </ol>
+      <figure class="f-fig">
+        <a href="figures/arrival-by-species.png" target="_blank" rel="noopener"><img src="figures/arrival-by-species.png" alt="Six line charts showing the weekly share of each species' population in the seven study states and in California, March to June" loading="lazy"></a>
+        <figcaption>Weekly share of each species' population inside the seven study states (teal) and California alone (orange), typical year. Source: eBird Status and Trends (DOI 10.2173/WZTW8903). Model estimates, not raw counts. Click to enlarge.</figcaption>
+      </figure>
+
+      <h3 class="f-head">What makes a busy night</h3>
+      <p class="f-text">Time of season matters most, but weather tips the balance. A model using only the date explained 43% of the variation between nights; adding hourly weather raised that to 71%. With other conditions equal, a strong tailwind brought about 40% more birds than an average night, and a strong headwind about 30% fewer. Timing matters too: about a third of each night's birds had already passed before 11 pm.</p>
+
+      <h3 class="f-head">What our data can't tell us</h3>
+      <ul class="limits-list">
+        <li>Radar counts all birds aloft; it can't identify species.</li>
+        <li>eBird values are model estimates for a typical year, not counts from 2026.</li>
+        <li>BirdFlow routes are simulated corridors, not tracked birds.</li>
+        <li>All three radars are in Southern California, so radar results don't describe the whole seven-state area.</li>
+        <li>The weather model covers one spring (2026) and hasn't been tested on another year.</li>
+      </ul>
+
+      <p class="next-link"><a class="button" href="#future">What this means for Lights Out &rarr;</a></p>
     </div>
   </section>
+  <!-- =================== END FINDINGS =================== -->
+  
 
   <section id="data">
     <div class="wrap">
