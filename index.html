@@ -568,30 +568,132 @@
     </div>
   </section>
   <!-- =================== END THE FUTURE =================== -->
-    <section id="methods">
+
+    <!-- ===================== METHODS ===================== -->
+  <section id="methods">
+    <style>
+      #methods .m-numbers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 22px 0 8px; }
+      @media (max-width: 900px) { #methods .m-numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 520px) { #methods .m-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      #methods .m-num { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 12px; text-align: center; }
+      #methods .m-num .n { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: var(--accent); }
+      #methods .m-num .l { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+      #methods h3.m-head { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.35rem; margin: 40px 0 6px; }
+      #methods .m-text { color: var(--muted); max-width: 820px; margin: 0 0 12px; }
+      #methods .m-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+      @media (max-width: 900px) { #methods .m-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 580px) { #methods .m-grid { grid-template-columns: 1fr; } }
+      #methods .badge { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+      #methods .badge.measured { background: #dbeee5; color: #1d6b48; }
+      #methods .badge.modeled { background: #e6ebf6; color: #34508a; }
+      #methods .badge.simulated { background: #f6e9d8; color: #8a5a1a; }
+      #methods .badge.program { background: #eeeeee; color: #555555; }
+      #methods .key { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 6px 0 0; font-size: 0.88rem; color: var(--muted); }
+      #methods .key .badge { margin-left: 0; margin-right: 4px; }
+      #methods table.m-table { border-collapse: collapse; width: 100%; max-width: 560px; font-size: 0.92rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      #methods table.m-table th, #methods table.m-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+      #methods table.m-table th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+      #methods table.m-table tr:last-child td { border-bottom: 0; }
+      #methods .design { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+      @media (max-width: 800px) { #methods .design { grid-template-columns: 1fr; } }
+      #methods ul.m-list, #methods ol.m-list { margin: 0; padding-left: 20px; color: var(--muted); max-width: 820px; }
+      #methods .m-list li { margin-bottom: 6px; }
+    </style>
 
     <div class="wrap">
-      <h2>Methods</h2>
-      <p class="section-intro">Three complementary data sources, each answering a different part of the migration question.</p>
-      <div class="grid">
+      <div class="eyebrow">Methods</div>
+      <h2>How we studied a migration you can't see</h2>
+      <p class="section-intro">Six open data sources, one reproducible R pipeline. Each source answers a different part of the question, and each is labeled by how much it can tell us.</p>
+
+      <div class="m-numbers">
+        <div class="m-num"><div class="n">7</div><div class="l">western states</div></div>
+        <div class="m-num"><div class="n">6</div><div class="l">focal species</div></div>
+        <div class="m-num"><div class="n">3</div><div class="l">weather radars</div></div>
+        <div class="m-num"><div class="n">321</div><div class="l">radar station-nights</div></div>
+        <div class="m-num"><div class="n">39,420</div><div class="l">raw radar files</div></div>
+        <div class="m-num"><div class="n">201 GB</div><div class="l">of radar data processed</div></div>
+      </div>
+
+      <h3 class="m-head">Study design</h3>
+      <div class="design">
+        <ul class="m-list">
+          <li><strong>Where:</strong> California, Oregon, Washington, Nevada, Arizona, Idaho and Utah.</li>
+          <li><strong>When:</strong> spring, March 1 to June 15, 2026. Most of our candidate species have a larger share of their population in these states in spring than in fall.</li>
+          <li><strong>Which birds:</strong> six species, chosen by ranking the available BirdFlow models by how much of each population passes through our states.</li>
+          <li><strong>A built-in check:</strong> the Rufous Hummingbird migrates by day, so it tests whether the radar is really counting night migrants.</li>
+          <li><strong>Radars:</strong> San Diego (KNKX), Santa Ana Mountains (KSOX) and Los Angeles (KVTX). All 321 station-nights processed without errors.</li>
+        </ul>
+        <table class="m-table">
+          <thead><tr><th>Species</th><th>Share in our states (spring)</th></tr></thead>
+          <tbody>
+            <tr><td>Lazuli Bunting</td><td>69%</td></tr>
+            <tr><td>Cassin's Vireo</td><td>54%</td></tr>
+            <tr><td>Western Tanager</td><td>49%</td></tr>
+            <tr><td>Virginia's Warbler</td><td>41%</td></tr>
+            <tr><td>Rufous Hummingbird</td><td>23%</td></tr>
+            <tr><td>Golden-crowned Sparrow</td><td>22% (39% in fall)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="m-head">Six data sources</h3>
+      <div class="key">
+        <span><span class="badge measured">Measured</span>observed directly</span>
+        <span><span class="badge modeled">Modeled</span>estimated from observations</span>
+        <span><span class="badge simulated">Simulated</span>generated by a model</span>
+      </div>
+      <div class="m-grid">
         <div class="card">
           <div class="tag">Where</div>
-          <h3>eBird Status &amp; Trends</h3>
-          <p>Weekly relative-abundance estimates show where each species is concentrated across the season.</p>
+          <h3>eBird Status &amp; Trends <span class="badge modeled">Modeled</span></h3>
+          <p>Weekly share of each species' population inside our states, built from millions of bird watcher checklists. Describes a typical year, not 2026.</p>
         </div>
         <div class="card">
           <div class="tag">How</div>
-          <h3>BirdFlow routes</h3>
-          <p>Movement models built from eBird data simulate likely individual migration paths.</p>
+          <h3>BirdFlow routes <span class="badge simulated">Simulated</span></h3>
+          <p>200 simulated birds per species, giving likely weekly positions and corridors. Model estimates, not tracked birds.</p>
         </div>
         <div class="card">
-          <div class="tag">When</div>
-          <h3>Weather radar</h3>
-          <p>Nightly NEXRAD radar captures real migration pulses, showing the timing and intensity of movement.</p>
+          <div class="tag">When &amp; how many</div>
+          <h3>NEXRAD weather radar <span class="badge measured">Measured</span></h3>
+          <p>Nightly count of birds crossing a 1 km line, plus flight direction and height. Real 2026 data, but radar can't tell species apart.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Why that night</div>
+          <h3>ERA5 hourly weather <span class="badge modeled">Modeled</span></h3>
+          <p>Wind, temperature, pressure, rain and cloud at each radar site, from the Open-Meteo API. Feeds the busy-night model.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Where it's bright</div>
+          <h3>NASA Black Marble <span class="badge measured">Measured</span></h3>
+          <p>Satellite night lights, crossed with the simulated routes to find where migrants meet the most artificial light.</p>
+        </div>
+        <div class="card">
+          <div class="tag">What to change</div>
+          <h3>Lights Out San Diego <span class="badge program">Program</span></h3>
+          <p>The campaign's dates and hours (11 pm&ndash;6 am, March 1&ndash;June 15), tested against the radar to see how many birds they protect.</p>
         </div>
       </div>
+
+      <h3 class="m-head">How the data was processed</h3>
+      <ol class="m-list">
+        <li><strong>Radar, one night at a time.</strong> Raw scans were downloaded from NOAA's archive on AWS and turned into vertical profiles of birds with bioRad and vol2bird, then into nightly totals.</li>
+        <li><strong>Species timing and routes.</strong> eBird weekly shares came from the ebirdst package; BirdFlow routes from the BirdFlowR package.</li>
+        <li><strong>Small, shareable results.</strong> Every step writes compact CSV and GeoJSON files, which become the charts, the maps and this website.</li>
+        <li><strong>Reproducible by design.</strong> Eight R and Quarto notebooks (00&ndash;07) run the whole pipeline, and every setting lives in one configuration file, so the analysis can be rerun for another season or species.</li>
+      </ol>
+
+      <h3 class="m-head">Quality checks</h3>
+      <ul class="m-list">
+        <li>Radar scans were filtered for rain and insects, and daytime scans were masked out.</li>
+        <li>Nights whose average flight direction wasn't roughly northward (about 300&deg; to 45&deg;) were flagged for review: 14 of 100 nights in the first San Diego test run.</li>
+        <li>Simulated bird positions were checked against the eBird weekly shares. They agree in general; the simulation runs a little behind eBird for Cassin's Vireo and Western Tanager.</li>
+        <li>Under eBird's terms of use, maps and charts based on eBird appear here, but the raw data files are not offered for download.</li>
+      </ul>
     </div>
   </section>
+  <!-- =================== END METHODS =================== -->
+
 
   <!-- ===================== FINDINGS ===================== -->
   <section id="findings">
@@ -677,21 +779,48 @@
     </div>
   </section>
   <!-- =================== END FINDINGS =================== -->
-  
 
+   <!-- =================== DATA START =================== -->
   <section id="data">
+    <style>
+      #data h3.d-head { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.2rem; margin: 28px 0 6px; }
+      #data .citations { font-size: 0.85rem; color: var(--muted); max-width: 900px; }
+      #data .citations p { margin: 0 0 10px; }
+      #data .disclaimer { font-style: italic; }
+    </style>
     <div class="wrap">
       <h2>Data &amp; tools</h2>
+
+      <h3 class="d-head">Data</h3>
       <ul class="sources">
-        <li><a href="https://science.ebird.org/en/status-and-trends">eBird Status &amp; Trends</a> (Cornell Lab of Ornithology)</li>
-        <li><a href="https://birdflow-science.github.io/BirdFlowR/">BirdFlowR</a></li>
-        <li>NEXRAD weather radar, processed with bioRad and vol2birdR</li>
-        <li><a href="https://water.noaa.gov/about/nwm">NOAA National Water Model</a></li>
-        <li><a href="https://birdcast.org/migration-tools/live-migration-maps/">BirdCast live migration maps</a> (Cornell Lab of Ornithology)</li>
-        <li>Analysis in R (sf, terra, dplyr, ggplot2); maps in ArcGIS Online</li>
+        <li><a href="https://science.ebird.org/en/status-and-trends" target="_blank" rel="noopener">eBird Status &amp; Trends</a> (Cornell Lab of Ornithology)</li>
+        <li><a href="https://birdflow-science.github.io/BirdFlowR/" target="_blank" rel="noopener">BirdFlowR</a> simulated migration routes</li>
+        <li>NOAA NEXRAD weather radar (Level II, via AWS), processed with bioRad and vol2bird</li>
+        <li>ERA5 hourly weather, via the <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> API</li>
+        <li>NASA Black Marble night lights</li>
+        <li><a href="https://www.sandiegobirdalliance.org/what-we-do/lights-out-san-diego-english.html" target="_blank" rel="noopener">Lights Out, San Diego!</a> program dates and hours (San Diego Bird Alliance)</li>
+        <li>Story map context layers: USA National Phenology Network, U.S. Forest Service TopoWx, EC JRC/Google Global Surface Water</li>
+        <li><a href="https://birdcast.org/migration-tools/live-migration-maps/" target="_blank" rel="noopener">BirdCast live migration maps</a> (Cornell Lab of Ornithology)</li>
       </ul>
+
+      <h3 class="d-head">Tools</h3>
+      <ul class="sources">
+        <li>R and Quarto (ebirdst, BirdFlowR, bioRad, sf, terra, dplyr, ggplot2)</li>
+        <li>deck.gl (interactive migration map) and ArcGIS Online / ArcGIS StoryMaps (climate story)</li>
+        <li>Website hosted on GitHub Pages</li>
+      </ul>
+
+      <h3 class="d-head">Citations</h3>
+      <div class="citations">
+        <p>Fink, D., T. Auer, A. Johnston, M. Strimas-Mackey, S. Ligocki, O. Robinson, W. Hochachka, L. Jaromczyk, C. Crowley, K. Dunham, A. Stillman, C. Davis, M. Stokowski, P. Sharma, V. Pantoja, D. Burgin, P. Crowe, M. Bell, S. Ray, I. Davies, V. Ruiz-Gutierrez, C. Wood, A. Rodewald. 2024. eBird Status and Trends, Data Version: 2023; Released: 2025. Cornell Lab of Ornithology, Ithaca, New York. <a href="https://doi.org/10.2173/WZTW8903" target="_blank" rel="noopener">https://doi.org/10.2173/WZTW8903</a></p>
+        <p class="disclaimer">This material uses data from the eBird Status and Trends Project at the Cornell Lab of Ornithology, eBird.org. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the Cornell Lab of Ornithology.</p>
+        <p>Fuentes, M., Van Doren, B. M., Fink, D., &amp; Sheldon, D. (2023). BirdFlow: Learning seasonal bird movements from eBird data. <em>Methods in Ecology and Evolution</em>, 14(3), 923&ndash;938. <a href="https://doi.org/10.1111/2041-210X.14052" target="_blank" rel="noopener">https://doi.org/10.1111/2041-210X.14052</a></p>
+        <p>Dokter, A. M., et al. (2011). Bird migration flight altitudes studied by a network of operational weather radars. <em>Journal of the Royal Society Interface</em>, 8, 30&ndash;43. <a href="https://doi.org/10.1098/rsif.2010.0116" target="_blank" rel="noopener">https://doi.org/10.1098/rsif.2010.0116</a></p>
+      </div>
     </div>
   </section>
+
+  <!-- =================== DATA END =================== -->
 
 <!-- ======================== START TEAM SECTION ======================== -->
 <section id="team">
