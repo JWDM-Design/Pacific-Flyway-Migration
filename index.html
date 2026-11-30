@@ -130,20 +130,46 @@
 </head>
 <body>
 
+    <!-- ===================== NAV MENU ===================== -->
   <nav>
     <div class="wrap">
       <a class="brand" href="#">Pacific Flyway Migration</a>
+           <style>
+        /* Menu with a "Results" dropdown */
+        nav .wrap > ul { align-items: center; }
+        nav ul li.has-sub { position: relative; padding: 17px 0; }
+        nav ul.sub {
+          display: none; position: absolute; top: 100%; left: -14px; z-index: 20;
+          flex-direction: column; gap: 0; min-width: 230px; padding: 6px 0; margin: 0;
+          background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+          box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        nav ul.sub li a { display: block; padding: 9px 16px; white-space: nowrap; }
+        nav ul.sub li a:hover { background: var(--accent-soft); }
+        nav li.has-sub:hover > ul.sub, nav li.has-sub:focus-within > ul.sub { display: flex; }
+        /* Keep section headings from hiding under the sticky menu */
+        section { scroll-margin-top: 64px; }
+      </style>
       <ul>
         <li><a href="#team">The Team</a></li>
-        <li><a href="#map">Map</a></li>
-        <li><a href="#future">The Future</a></li>
-        <li><a href="#methods">Methods</a></li>
-        <li><a href="#findings">Findings</a></li>
+        <li><a href="#why">Why This Matters</a></li>
+        <li><a href="#species">Meet the Species</a></li>
+        <li class="has-sub">
+          <a href="#map" aria-haspopup="true">Results &#9662;</a>
+          <ul class="sub">
+            <li><a href="#map">Spring Migration Insights</a></li>
+            <li><a href="#future">Thriving Flyway</a></li>
+            <li><a href="#methods">Methods</a></li>
+            <li><a href="#findings">Findings</a></li>
+          </ul>
+        </li>
         <li><a href="#data">Data</a></li>
       </ul>
+
     </div>
   </nav>
-
+  <!-- ===================== END NAV MENU ===================== -->
+  
   <header class="hero">
     <div class="wrap">
       <div class="eyebrow">SDSU Capstone · 2026</div>
