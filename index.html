@@ -139,7 +139,7 @@
         nav .wrap > ul { align-items: center; }
         nav ul li.has-sub { position: relative; padding: 17px 0; }
         nav ul.sub {
-          display: none; position: absolute; top: 100%; left: -14px; z-index: 20;
+          display: none; position: absolute; top: 100%; right: -14px; z-index: 20;
           flex-direction: column; gap: 0; min-width: 230px; padding: 6px 0; margin: 0;
           background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
           box-shadow: 0 8px 24px rgba(0,0,0,0.12);
@@ -807,15 +807,39 @@
   <!-- =================== END FINDINGS =================== -->
 
    <!-- =================== DATA START =================== -->
-  <section id="data">
+    <section id="data">
     <style>
       #data h3.d-head { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.2rem; margin: 28px 0 6px; }
       #data .citations { font-size: 0.85rem; color: var(--muted); max-width: 900px; }
       #data .citations p { margin: 0 0 10px; }
       #data .disclaimer { font-style: italic; }
+      #data .deliverables { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 8px; }
+      @media (max-width: 640px) { #data .deliverables { grid-template-columns: 1fr; } }
+      #data .deliv { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+      #data .deliv .tag { font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+      #data .deliv h3 { margin: 4px 0 6px; font-size: 1.15rem; }
+      #data .deliv p { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+      #data .button.soon { background: var(--line); color: var(--muted); pointer-events: none; cursor: default; }
     </style>
     <div class="wrap">
       <h2>Data &amp; tools</h2>
+
+      <!-- PROJECT DELIVERABLES: when a link is ready, replace href="#" with the link,
+           change "Coming soon" to the button text shown in the comment, and remove class="soon". -->
+      <div class="deliverables">
+        <div class="deliv">
+          <div class="tag">Final presentation</div>
+          <h3>Final Capstone Video</h3>
+          <p>Our full capstone presentation: the question, the data, and what we found.</p>
+          <a class="button soon" href="#" aria-disabled="true">Coming soon</a> <!-- ready: Watch the video &rarr; -->
+        </div>
+        <div class="deliv">
+          <div class="tag">Written report</div>
+          <h3>Final Report</h3>
+          <p>The complete write-up: methods, results, limitations and references.</p>
+          <a class="button soon" href="#" aria-disabled="true">Coming soon</a> <!-- ready: Read the report (PDF) &rarr; -->
+        </div>
+      </div>
 
       <h3 class="d-head">Data</h3>
       <ul class="sources">
@@ -832,8 +856,10 @@
       <h3 class="d-head">Tools</h3>
       <ul class="sources">
         <li>R and Quarto (ebirdst, BirdFlowR, bioRad, sf, terra, dplyr, ggplot2)</li>
-        <li>deck.gl (interactive migration map) and ArcGIS Online / ArcGIS StoryMaps (climate story)</li>
-        <li>Website hosted on GitHub Pages</li>
+        <li>deck.gl (interactive migration map)</li>
+        <li><a href="https://sdsugeo.maps.arcgis.com/home/item.html?id=279836fe73a848e795cb2c9d50e29863" target="_blank" rel="noopener">ArcGIS Online web map</a>: bird routes, warming, water stops and night lights</li>
+        <li><a href="https://storymaps.arcgis.com/stories/4a061f5c256448b8ab3a5b1a13418900" target="_blank" rel="noopener">ArcGIS StoryMap: Helping the Flyway Thrive</a></li>
+        <li><a href="https://github.com/JWDM-Design/Pacific-Flyway-Migration" target="_blank" rel="noopener">GitHub repository</a> for this website, hosted on GitHub Pages</li>
       </ul>
 
       <h3 class="d-head">Citations</h3>
@@ -845,6 +871,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- =================== DATA END =================== -->
 
